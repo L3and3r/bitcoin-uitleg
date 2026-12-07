@@ -6,7 +6,11 @@
     <title>Geld, Inflatie & Eigendom | Bitcoin Uitgelegd</title>
     <meta name="description" content="Begrijp hoe ons geldsysteem werkt, waarom inflatie onvermijdelijk lijkt, en wat eigendom echt betekent.">
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/site.js" type="module"></script>
+    <meta name="theme-color" content="#0a0a0a">
 
      <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R148X6WZC"></script>
@@ -21,7 +25,9 @@
 </head>
 <body>
 
-<nav class="main-nav">
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+<nav class="main-nav" aria-label="Hoofdnavigatie">
     <div class="nav-container">
         <a href="../index.html" class="nav-logo">
             <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -30,10 +36,10 @@
             </svg>
             <span>Bitcoin Uitgelegd</span>
         </a>
-        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
         <ul class="nav-links" id="navLinks">
             <li><a href="../index.html">Home</a></li>
-            <li><a href="wat-is-geld.html" class="active">Wat is Geld?</a></li>
+            <li><a href="wat-is-geld.html" class="active" aria-current="page">Wat is Geld?</a></li>
             <li><a href="bitcoin-vs-crypto.html">BTC vs Crypto</a></li>
             <li><a href="hoe-werkt-bitcoin.html">Hoe Werkt Het?</a></li>
             <li><a href="zelf-beginnen.html">Zelf Beginnen</a></li>
@@ -48,50 +54,35 @@
     <span>Wat is Geld?</span>
 </div>
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-}, { threshold:0.1, rootMargin:'0px 0px -100px 0px' });
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.fade-in,.slide-in-left,.slide-in-right,.scale-in').forEach(el => observer.observe(el));
-});
-function toggleMobileMenu() { document.getElementById('navLinks').classList.toggle('active'); }
-function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-window.addEventListener('scroll', () => {
-    const btn = document.getElementById('backToTop');
-    if (btn) btn.classList.toggle('visible', window.pageYOffset > 300);
-});
-</script>
-
-<section class="hero">
+<section class="hero" id="inhoud">
     <div class="container">
-        <h1 class="fade-in">Geld, Inflatie & Eigendom</h1>
-        <p class="subtitle fade-in">Hoe werkt ons geldsysteem écht?</p>
+        <h1>Geld, Inflatie & Eigendom</h1>
+        <p class="subtitle">Hoe werkt ons geldsysteem écht?</p>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">01 — De Evolutie van Geld</div>
-        <h2 class="fade-in">De Geschiedenis van Geld</h2>
+        <div class="section-number"><span class="block-no">01</span><span class="block-name">De Evolutie van Geld</span></div>
+        <h2>De Geschiedenis van Geld</h2>
         
         <!-- ✏️ Tekst 1 = eerste alinea -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Geld is niet altijd geweest wat het nu is. Duizenden jaren geleden ruilden mensen direct met elkaar: een kip voor graan, werk voor eten. Maar dat was onhandig. Wat als je een koe wilt verkopen maar alleen brood nodig hebt?
         </p>
         
         <!-- ✏️ Tekst 2 = tweede alinea -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Daarom begonnen mensen waardevolle spullen te gebruiken als tussenstation: schelpen, zout, kralen. Later ontdekten ze metalen zoals goud en zilver. Deze waren zeldzaam, deelbaar, en iedereen wilde ze wel hebben.
         </p>
         
         <!-- ✏️ Tekst 3 = derde alinea -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Goud werd het standaard geld. Maar goud is zwaar en moeilijk te vervoeren. Dus gingen banken certificaten uitgeven: "Deze bon is goed voor 10 gram goud in onze kluis." Dat waren de eerste bankbiljetten.
         </p>
         
         <!-- ✏️ Tekst 4 = vierde alinea -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             In de 20e eeuw werd de link met goud steeds zwakker. In 1971 maakte Amerika een einde aan de goudstandaard. Vanaf dat moment was geld niet meer gekoppeld aan iets schaars. Het werd simpelweg: "Dit briefje is geld omdat de overheid zegt dat het geld is."
         </p>
     </div>
@@ -100,25 +91,25 @@ window.addEventListener('scroll', () => {
 <!-- Sectie 02 — De Drie Functies -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">02 — Drie Functies</div>
-        <h2 class="fade-in">De Functies van Geld (Uitgebreid)</h2>
+        <div class="section-number"><span class="block-no">02</span><span class="block-name">Drie Functies</span></div>
+        <h2>De Functies van Geld (Uitgebreid)</h2>
         
-        <h3 class="fade-in">Ruilmiddel</h3>
-        <p class="fade-in">
+        <h3>Ruilmiddel</h3>
+        <p>
             Geld moet makkelijk zijn om mee te handelen. Je moet ermee kunnen betalen zonder elke keer te onderhandelen. Daarom werken koeien slecht als geld (probeer maar eens koffie te kopen met een kwart koe), maar munten wel.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Rekeneenheid</h3>
-        <p class="fade-in">
+        <h3>Rekeneenheid</h3>
+        <p>
             Prijzen moeten uitgedrukt kunnen worden in geld. Als een brood €2 kost en een fiets €200, dan begrijp je meteen dat een fiets 100 broden waard is. Geld geeft ons een universele manier om waarde te meten.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Opslag van waarde</h3>
-        <p class="fade-in">
+        <h3>Opslag van waarde</h3>
+        <p>
             Dit is waar het interessant wordt. Geld moet zijn waarde behouden over tijd. Als je vandaag €100 verdient, wil je dat het volgende maand nog steeds €100 waard is. Maar dat is precies waar ons huidige systeem faalt.
         </p>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Van deze drie functies is "opslag van waarde" de meest belangrijke voor lange termijn. Zonder goede opslag van waarde, werkt geld niet echt.
         </p>
     </div>
@@ -127,37 +118,37 @@ window.addEventListener('scroll', () => {
 <!-- Sectie 03 — Hoe Inflatie Werkt -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">03 — Inflatie</div>
-        <h2 class="fade-in">Hoe Inflatie Werkt</h2>
+        <div class="section-number"><span class="block-no">03</span><span class="block-name">Inflatie</span></div>
+        <h2>Hoe Inflatie Werkt</h2>
         
-        <h3 class="fade-in">Wie maakt geld bij?</h3>
-        <p class="fade-in">
+        <h3>Wie maakt geld bij?</h3>
+        <p>
             Centrale banken (zoals de Europese Centrale Bank) kunnen geld "bijmaken" door het digitaal te creëren. Ze drukken niet fysiek biljetten - het is gewoon een getal in een computer dat omhoog gaat.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Waarom doen ze dat?</h3>
-        <p class="fade-in">
+        <h3>Waarom doen ze dat?</h3>
+        <p>
             Met goede bedoelingen: economie stimuleren, werkloosheid bestrijden, schulden afbetalen. Maar er is een bijeffect.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Het Cantillon Effect</h3>
-        <p class="fade-in">
+        <h3>Het Cantillon Effect</h3>
+        <p>
             Nieuw geld komt niet bij iedereen tegelijk. Het komt eerst bij banken, grote bedrijven, en overheden. Pas later sijpelt het door naar gewone mensen. Tegen die tijd zijn de prijzen al gestegen.
         </p>
         
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>Voorbeeld:</strong></p>
             <p>De ECB maakt €1 biljoen bij. Banken krijgen dit geld eerst en kopen er vastgoed mee. Huizenprijzen stijgen. Jij krijgt pas later een loonsverhoging. Tegen die tijd zijn huizen onbetaalbaar geworden.</p>
         </div>
         
-        <h3 class="fade-in" style="margin-top:40px;">Concrete voorbeelden</h3>
+        <h3>Concrete voorbeelden</h3>
         <ul>
-            <li class="slide-in-left">1980: Een brood kostte ƒ0,80 (€0,36)</li>
-            <li class="slide-in-left">2000: Een brood kostte €0,90</li>
-            <li class="slide-in-left">2024: Een brood kost €1,80</li>
+            <li>1980: Een brood kostte ƒ0,80 (€0,36)</li>
+            <li>2000: Een brood kostte €0,90</li>
+            <li>2024: Een brood kost €1,80</li>
         </ul>
         
-        <p class="fade-in">
+        <p>
             Je geld is niet minder geworden, maar wat je ermee kunt kopen wel.
         </p>
     </div>
@@ -166,29 +157,29 @@ window.addEventListener('scroll', () => {
 <!-- Sectie 04 — Waarom Sparen Moeilijk Is -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">04 — Sparen</div>
-        <h2 class="fade-in">Waarom Sparen Moeilijk Is Geworden</h2>
+        <div class="section-number"><span class="block-no">04</span><span class="block-name">Sparen</span></div>
+        <h2>Waarom Sparen Moeilijk Is Geworden</h2>
         
-        <h3 class="fade-in">Spaarrente vs inflatie</h3>
-        <p class="fade-in">
+        <h3>Spaarrente vs inflatie</h3>
+        <p>
             Stel: je krijgt 1% rente op je spaarrekening. Klinkt goed? Maar als de inflatie 3% is, verlies je netto 2% koopkracht per jaar. Je spaargeld wordt langzaam minder waard.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Gedwongen risico</h3>
-        <p class="fade-in">
+        <h3>Gedwongen risico</h3>
+        <p>
             Omdat sparen niet werkt, moet je "iets met je geld doen". Beleggen in aandelen, huizen kopen, crypto proberen. Maar niet iedereen wil of kan dat risico nemen.
         </p>
         
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>€10.000 op de spaarrekening in 2000:</strong></p>
-            <ul style="text-align:left; list-style:none; padding-left:20px;">
+            <ul>
                 <li>2010: nog maar €8.500 koopkracht</li>
                 <li>2020: nog maar €7.200 koopkracht</li>
                 <li>2024: nog maar €6.800 koopkracht</li>
             </ul>
         </div>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Stilzitten = achteruitgaan. Het systeem is ontworpen om sparen te ontmoedigen en uitgeven te stimuleren.
         </p>
     </div>
@@ -197,30 +188,30 @@ window.addEventListener('scroll', () => {
 <!-- Sectie 05 — Het Eigendomsprobleem -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">05 — Eigendom</div>
-        <h2 class="fade-in">Het Eigendomsprobleem</h2>
+        <div class="section-number"><span class="block-no">05</span><span class="block-name">Eigendom</span></div>
+        <h2>Het Eigendomsprobleem</h2>
         
-        <h3 class="fade-in">Bankgeld = schuld aan jou</h3>
-        <p class="fade-in">
+        <h3>Bankgeld = schuld aan jou</h3>
+        <p>
             Wat staat er op je bankrekening? €5.000? Dat zijn niet jouw euro's. Dat is een belofte van de bank dat ze je €5.000 geven als je erom vraagt. Het is een IOU - "I Owe You".
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Wat gebeurt er bij faillissement?</h3>
-        <p class="fade-in">
+        <h3>Wat gebeurt er bij faillissement?</h3>
+        <p>
             Als een bank failliet gaat, ben jij een crediteur. In theorie wordt je geld gegarandeerd tot €100.000 (depositogarantiestelsel), maar in de praktijk kan het weken of maanden duren voordat je het terug krijgt.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Cyprus 2013</h3>
-        <p class="fade-in">
+        <h3>Cyprus 2013</h3>
+        <p>
             De banken in Cyprus gingen bijna failliet. De oplossing? De overheid nam 47,5% van alle bankrekeningen boven €100.000 af. Zomaar. Mensen werden wakker en ontdekten dat hun spaargeld gehalveerd was.
         </p>
         
-        <h3 class="fade-in" style="margin-top:40px;">Libanon 2019-2023</h3>
-        <p class="fade-in">
+        <h3>Libanon 2019-2023</h3>
+        <p>
             Banken gingen failliet. ATMs werkten niet meer. Mensen konden niet bij hun geld. Zelfs nu, jaren later, krijgen veel mensen hun geld niet terug. Het was "hun geld", maar toch konden ze er niet bij.
         </p>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Geld op de bank is geen eigendom. Het is een vordering. Een belofte. En beloftes kunnen gebroken worden.
         </p>
     </div>
@@ -229,38 +220,38 @@ window.addEventListener('scroll', () => {
 <!-- Sectie 06 — Kan Het Anders? -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">06 — Samenvatting</div>
-        <h2 class="fade-in">Kan Het Anders?</h2>
+        <div class="section-number"><span class="block-no">06</span><span class="block-name">Samenvatting</span></div>
+        <h2>Kan Het Anders?</h2>
         
-        <p class="fade-in">
+        <p>
             Nu je begrijpt:
         </p>
         
-        <ul style="max-width:700px; margin:40px auto;">
-            <li class="slide-in-left">Dat geld los staat van schaarste (centrale banken kunnen onbeperkt bijmaken)</li>
-            <li class="slide-in-left">Dat sparen langzaam je koopkracht wegvreet</li>
-            <li class="slide-in-left">Dat bankgeld eigenlijk niet van jou is</li>
+        <ul>
+            <li>Dat geld los staat van schaarste (centrale banken kunnen onbeperkt bijmaken)</li>
+            <li>Dat sparen langzaam je koopkracht wegvreet</li>
+            <li>Dat bankgeld eigenlijk niet van jou is</li>
         </ul>
         
-        <p class="fade-in">
+        <p>
             Dan ontstaat de vraag: kan het anders?
         </p>
         
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>Kan digitaal geld bestaan dat:</strong></p>
-            <ul style="text-align:left; list-style:none; padding-left:20px;">
-                <li>✓ Schaars is (niet onbeperkt bij te maken)</li>
-                <li>✓ Echt van jou is (niet afhankelijk van een bank)</li>
-                <li>✓ Voorspelbaar is (regels veranderen niet)</li>
+            <ul>
+                <li class="bare">✓ Schaars is (niet onbeperkt bij te maken)</li>
+                <li class="bare">✓ Echt van jou is (niet afhankelijk van een bank)</li>
+                <li class="bare">✓ Voorspelbaar is (regels veranderen niet)</li>
             </ul>
         </div>
         
-        <p class="cta-text fade-in" style="margin-top:50px;">
+        <p class="cta-text">
             Bitcoin is een poging om die vraag te beantwoorden.
         </p>
         
-        <p class="fade-in" style="margin-top:30px;">
-            <a href="bitcoin-vs-crypto.html" style="color:#f7931a;text-decoration:none;font-weight:600;">→ Ontdek waarom Bitcoin anders is dan andere crypto</a>
+        <p>
+            <a href="bitcoin-vs-crypto.html" class="more-link">→ Ontdek waarom Bitcoin anders is dan andere crypto</a>
         </p>
     </div>
 </section>
@@ -295,7 +286,7 @@ window.addEventListener('scroll', () => {
     <p class="footer-note">Gemaakt met ₿ en ☕</p>
 </footer>
 
-<button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Terug naar boven">↑</button>
 
 </body>
 </html>

@@ -6,7 +6,11 @@
     <title>Zelf Beginnen met Bitcoin - Stap voor Stap | Bitcoin Uitgelegd</title>
     <meta name="description" content="Praktische handleiding om zelf te beginnen met Bitcoin. Van wallet kiezen tot veilig bewaren in 5 simpele stappen.">
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/site.js" type="module"></script>
+    <meta name="theme-color" content="#0a0a0a">
 
      <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R148X6WZC"></script>
@@ -21,7 +25,9 @@
 </head>
 <body>
 
-<nav class="main-nav">
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+<nav class="main-nav" aria-label="Hoofdnavigatie">
     <div class="nav-container">
         <a href="../index.html" class="nav-logo">
             <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -30,13 +36,13 @@
             </svg>
             <span>Bitcoin Uitgelegd</span>
         </a>
-        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
         <ul class="nav-links" id="navLinks">
             <li><a href="../index.html">Home</a></li>
             <li><a href="wat-is-geld.html">Wat is Geld?</a></li>
             <li><a href="bitcoin-vs-crypto.html">BTC vs Crypto</a></li>
             <li><a href="hoe-werkt-bitcoin.html">Hoe Werkt Het?</a></li>
-            <li><a href="zelf-beginnen.html" class="active">Zelf Beginnen</a></li>
+            <li><a href="zelf-beginnen.html" class="active" aria-current="page">Zelf Beginnen</a></li>
             <li><a href="resources.html">Resources</a></li>
         </ul>
     </div>
@@ -48,59 +54,32 @@
     <span>Zelf Beginnen</span>
 </div>
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { 
-        if(entry.isIntersecting) entry.target.classList.add('visible');
-    });
-}, { threshold:0.1, rootMargin:'0px 0px -100px 0px' });
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.fade-in,.slide-in-left,.slide-in-right,.scale-in').forEach(el => observer.observe(el));
-});
-
-function toggleMobileMenu() {
-    document.getElementById('navLinks').classList.toggle('active');
-}
-
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-window.addEventListener('scroll', () => {
-    const backToTop = document.getElementById('backToTop');
-    if (backToTop) {
-        backToTop.classList.toggle('visible', window.pageYOffset > 300);
-    }
-});
-</script>
-
-<section class="hero">
+<section class="hero" id="inhoud">
     <div class="container">
-        <div class="section-number fade-in">Praktisch Aan De Slag</div>
-        <h1 class="fade-in">Zelf Beginnen met Bitcoin</h1>
-        <p class="subtitle fade-in">Van nieuwsgierig naar eigenaar in 5 stappen</p>
+        <div class="section-number"><span class="block-name">Praktisch Aan De Slag</span></div>
+        <h1>Zelf Beginnen met Bitcoin</h1>
+        <p class="subtitle">Van nieuwsgierig naar eigenaar in 5 stappen</p>
     </div>
 </section>
 
 <!-- Voordat je begint -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">00 — Vooraf</div>
-        <h2 class="fade-in">Voordat Je Begint</h2>
+        <div class="section-number"><span class="block-no">00</span><span class="block-name">Vooraf</span></div>
+        <h2>Voordat Je Begint</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Waarschuwingen en mindset voor beginners -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Bitcoin is geen snelweg naar rijkdom. Het is een experiment in digitaal geld. Begin klein, neem je tijd, en zie het als leren, niet als investeren.
         </p>
         
-        <ul style="max-width:600px; margin:40px auto;">
-            <li class="slide-in-left"><strong>Start klein</strong> — Test met €20-50, niet met je spaa rgeld</li>
-            <li class="slide-in-left"><strong>Dit is geen advies</strong> — Jij bent verantwoordelijk voor je eigen keuzes</li>
-            <li class="slide-in-left"><strong>Neem de tijd</strong> — Haast is je vijand bij Bitcoin</li>
+        <ul>
+            <li><strong>Start klein</strong> — Test met €20-50, niet met je spaa rgeld</li>
+            <li><strong>Dit is geen advies</strong> — Jij bent verantwoordelijk voor je eigen keuzes</li>
+            <li><strong>Neem de tijd</strong> — Haast is je vijand bij Bitcoin</li>
         </ul>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Deze handleiding is bedoeld om je te helpen leren. Geen enkele stap is verplicht. Stop wanneer je wilt.
         </p>
     </div>
@@ -109,28 +88,28 @@ window.addEventListener('scroll', () => {
 <!-- Stap 1: Wallet -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">Stap 1</div>
-        <h2 class="fade-in">Kies Een Wallet</h2>
+        <div class="section-number"><span class="block-no" aria-hidden="true">1</span><span class="block-name">Stap 1</span></div>
+        <h2>Kies Een Wallet</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Wat is een wallet? -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Een "wallet" is software die je Bitcoin private keys beheert. Denk aan het als een sleutelbos voor je digitale geld. Er zijn verschillende soorten...
         </p>
         
         <div class="properties">
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">📱</span>
                 <h3>Mobile Wallets</h3>
                 <!-- ✏️ JOUW TEKST HIER: Aanbevelingen voor mobile wallets -->
                 <p class="editable-content">BlueWallet, Muun, Phoenix - Voor dagelijks gebruik op je telefoon. Makkelijk en snel.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">💻</span>
                 <h3>Desktop Wallets</h3>
                 <!-- ✏️ JOUW TEKST HIER: Desktop wallet aanbevelingen -->
                 <p class="editable-content">Sparrow Wallet - Meer controle, iets technischer. Voor als je serieus wordt.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">🔒</span>
                 <h3>Hardware Wallets</h3>
                 <!-- ✏️ JOUW TEKST HIER: Hardware wallets voor later -->
@@ -138,7 +117,7 @@ window.addEventListener('scroll', () => {
             </div>
         </div>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             ⚠️ Download ALLEEN van officiële websites. Nooit via Google ads of random links.
         </p>
     </div>
@@ -147,31 +126,31 @@ window.addEventListener('scroll', () => {
 <!-- Stap 2: Seed Phrase -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">Stap 2</div>
-        <h2 class="fade-in">Noteer Je Seed Phrase</h2>
+        <div class="section-number"><span class="block-no" aria-hidden="true">2</span><span class="block-name">Stap 2</span></div>
+        <h2>Noteer Je Seed Phrase</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Wat is een seed phrase en waarom is het HET belangrijkste? -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Wanneer je een wallet aanmaakt, krijg je 12 of 24 willekeurige woorden. Dit is je "seed phrase" of "recovery phrase". Deze woorden zijn letterlijk je Bitcoin. Wie deze woorden heeft, bezit je Bitcoin.
         </p>
         
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>De Gouden Regel:</strong></p>
-            <ul style="text-align:left; list-style:none; padding-left:20px;">
-                <li>✅ Schrijf op papier (of stamp in metaal)</li>
-                <li>✅ Bewaar op meerdere veilige plekken</li>
-                <li>✅ Vertel niemand je woorden</li>
-                <li>❌ Nooit digitaal opslaan (geen foto, geen cloud!)</li>
-                <li>❌ Nooit delen, ook niet met "support"</li>
+            <ul>
+                <li class="bare">✅ Schrijf op papier (of stamp in metaal)</li>
+                <li class="bare">✅ Bewaar op meerdere veilige plekken</li>
+                <li class="bare">✅ Vertel niemand je woorden</li>
+                <li class="bare">❌ Nooit digitaal opslaan (geen foto, geen cloud!)</li>
+                <li class="bare">❌ Nooit delen, ook niet met "support"</li>
             </ul>
         </div>
         
         <!-- ✏️ JOUW TEKST HIER: Waarom zo streng? Voorbeelden van fouten -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Er zijn verhalen van mensen die hun seed phrase "even snel" fotografeerden en hun telefoon gehackt werd. Of die het in een notitie app zetten en hun cloud account werd overgenomen. Papier is veiliger dan je denkt.
         </p>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Verlies je telefoon? Geen probleem. Verlies je seed phrase? Je Bitcoin is weg. Voor altijd.
         </p>
     </div>
@@ -180,36 +159,36 @@ window.addEventListener('scroll', () => {
 <!-- Stap 3: Kopen -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">Stap 3</div>
-        <h2 class="fade-in">Koop Je Eerste Sats</h2>
+        <div class="section-number"><span class="block-no" aria-hidden="true">3</span><span class="block-name">Stap 3</span></div>
+        <h2>Koop Je Eerste Sats</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Waar kun je in Nederland Bitcoin kopen? -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             In Nederland zijn er verschillende betrouwbare plekken om Bitcoin te kopen. Je hoeft geen hele Bitcoin te kopen - beginnen met €20 kan al.
         </p>
         
         <div class="resources-section">
             <!-- ✏️ JOUW TEKST HIER: Bitcoin-only exchanges met uitleg -->
-            <div class="resource-item slide-in-left editable-content">
+            <div class="resource-item editable-content">
                 <strong>Bitonic</strong>
                 <p>Oudste Nederlandse Bitcoin broker. Bitcoin-only, iDEAL, simpel, direct naar je eigen wallet. Ideaal voor beginners.</p>
             </div>
-            <div class="resource-item slide-in-left editable-content">
+            <div class="resource-item editable-content">
                 <strong>Strike</strong>
                 <p>Bitcoin-only app met Lightning support. Makkelijk in gebruik, lage fees, geen shitcoins. Beschikbaar in Europa.</p>
             </div>
-            <div class="resource-item slide-in-left editable-content">
+            <div class="resource-item editable-content">
                 <strong>Relai</strong>
                 <p>Zwitserse Bitcoin-only broker. Automatisch sparen mogelijk, geen account nodig voor kleine bedragen.</p>
             </div>
         </div>
         
         <!-- ✏️ JOUW TEKST HIER: KYC uitleg -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Let op: de meeste exchanges vragen om identificatie (KYC - Know Your Customer). Dat is vaak verplicht door wet- en regelgeving. Bereid je voor op ID upload en verificatie. Strike en Relai hebben voor kleine bedragen minder strikte KYC.
         </p>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Pro tip: Begin met een klein "test" bedrag. Koop €20, stuur het naar je wallet, check of het aankomt. Dan pas grotere bedragen.
         </p>
     </div>
@@ -218,27 +197,27 @@ window.addEventListener('scroll', () => {
 <!-- Stap 4: Withdrawen -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">Stap 4</div>
-        <h2 class="fade-in">Verstuur Naar Je Eigen Wallet</h2>
+        <div class="section-number"><span class="block-no" aria-hidden="true">4</span><span class="block-name">Stap 4</span></div>
+        <h2>Verstuur Naar Je Eigen Wallet</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Waarom withdrawen naar eigen wallet cruciaal is -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             "Not your keys, not your coins" - als je Bitcoin op een exchange laat staan, is het niet echt van jou. De exchange kan failliet gaan, gehackt worden, of bevroren worden. Withdraw naar je eigen wallet.
         </p>
         
-        <ul style="max-width:600px; margin:40px auto;">
-            <li class="slide-in-right"><strong>Kopieer je wallet adres</strong> — Check dubbel dat het klopt</li>
-            <li class="slide-in-right"><strong>Plak in de exchange</strong> — Gebruik ALTIJD copy-paste, nooit typen</li>
-            <li class="slide-in-right"><strong>Start met klein bedrag</strong> — Test eerst met €5-10</li>
-            <li class="slide-in-right"><strong>Begrijp fees</strong> — Je betaalt een kleine fee voor de transactie</li>
+        <ul>
+            <li><strong>Kopieer je wallet adres</strong> — Check dubbel dat het klopt</li>
+            <li><strong>Plak in de exchange</strong> — Gebruik ALTIJD copy-paste, nooit typen</li>
+            <li><strong>Start met klein bedrag</strong> — Test eerst met €5-10</li>
+            <li><strong>Begrijp fees</strong> — Je betaalt een kleine fee voor de transactie</li>
         </ul>
         
         <!-- ✏️ JOUW TEKST HIER: Hoe lang duurt een transactie? -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Een Bitcoin transactie kan 10 minuten tot een paar uur duren, afhankelijk van de drukte op het netwerk en de fee die je betaalt. Wees geduldig.
         </p>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             Check je adres 3x voordat je op "verstuur" klikt. Een verkeerd adres betekent: weg Bitcoin, geen terugdraai-knop.
         </p>
     </div>
@@ -247,31 +226,31 @@ window.addEventListener('scroll', () => {
 <!-- Stap 5: Veilig Bewaren -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">Stap 5</div>
-        <h2 class="fade-in">Bewaar Het Veilig</h2>
+        <div class="section-number"><span class="block-no" aria-hidden="true">5</span><span class="block-name">Stap 5</span></div>
+        <h2>Bewaar Het Veilig</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Backup checklist en veiligheidstips -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Je hebt nu Bitcoin in je eigen wallet. Goed gedaan! Nu is het zaak om het veilig te houden.
         </p>
         
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>Backup Checklist:</strong></p>
-            <ul style="text-align:left; list-style:none; padding-left:20px;">
-                <li>✅ Seed phrase op papier op 2+ plekken</li>
-                <li>✅ Geen toegang voor anderen tot deze plekken</li>
-                <li>✅ Wallet app blijft geüpdatet</li>
-                <li>✅ Je weet hoe je kunt recoveren bij telefoon verlies</li>
+            <ul>
+                <li class="bare">✅ Seed phrase op papier op 2+ plekken</li>
+                <li class="bare">✅ Geen toegang voor anderen tot deze plekken</li>
+                <li class="bare">✅ Wallet app blijft geüpdatet</li>
+                <li class="bare">✅ Je weet hoe je kunt recoveren bij telefoon verlies</li>
             </ul>
         </div>
         
         <!-- ✏️ JOUW TEKST HIER: Wat te doen bij verlies telefoon -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Als je je telefoon verliest: geen paniek. Download je wallet app opnieuw op een nieuw toestel, vul je seed phrase in, en je Bitcoin is terug. Daarom is die seed phrase zo belangrijk.
         </p>
         
         <!-- ✏️ JOUW TEKST HIER: Voor grotere bedragen: hardware wallet overwegen -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Als je bedrag groeit (boven €500-1000), overweeg dan een hardware wallet. Die kost €50-150 maar geeft een extra beveiligingslaag.
         </p>
     </div>
@@ -280,26 +259,26 @@ window.addEventListener('scroll', () => {
 <!-- Veelgemaakte Fouten -->
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">Fouten Vermijden</div>
-        <h2 class="fade-in">⚠️ Veelgemaakte Fouten</h2>
+        <div class="section-number"><span class="block-name">Fouten Vermijden</span></div>
+        <h2>⚠️ Veelgemaakte Fouten</h2>
         
-        <ul style="max-width:700px; margin:40px auto;">
+        <ul>
             <!-- ✏️ JOUW TEKST HIER: Top fouten die beginners maken -->
-            <li class="slide-in-left editable-content">
+            <li class="editable-content">
                 <strong>Seed phrase delen met "support"</strong> — Geen enkele echte support vraagt dit. Het is 100% scam.
             </li>
-            <li class="slide-in-left editable-content">
+            <li class="editable-content">
                 <strong>Alles op exchange laten</strong> — "Not your keys, not your coins". Withdraw naar eigen wallet.
             </li>
-            <li class="slide-in-left editable-content">
+            <li class="editable-content">
                 <strong>Paniek verkopen</strong> — Prijs daalt 20%? Normaal bij Bitcoin. Niet in paniek verkopen.
             </li>
-            <li class="slide-in-left editable-content">
+            <li class="editable-content">
                 <strong>Te veel te snel</strong> — Begin klein. Leer. Dan pas meer.
             </li>
         </ul>
         
-        <p class="highlight scale-in">
+        <p class="highlight">
             De grootste fout? Niet leren. Neem de tijd om te begrijpen wat je doet. Bitcoin beloont geduld en kennis.
         </p>
     </div>
@@ -308,26 +287,26 @@ window.addEventListener('scroll', () => {
 <!-- Volgende Stappen -->
 <section>
     <div class="container">
-        <div class="section-number fade-in">Volgende Stappen</div>
-        <h2 class="fade-in">En Nu?</h2>
+        <div class="section-number"><span class="block-name">Volgende Stappen</span></div>
+        <h2>En Nu?</h2>
         
         <!-- ✏️ JOUW TEKST HIER: Wat kunnen mensen doen na deze stappen? -->
-        <p class="fade-in editable-content">
+        <p class="editable-content">
             Je hebt nu de basis onder de knie. Maar dit is pas het begin van de rabbit hole...
         </p>
         
         <div class="properties">
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">🎓</span>
                 <h3>Blijf Leren</h3>
-                <p>Check de <a href="resources.html" style="color:#f7931a;">resources pagina</a> voor podcasts, boeken en cursussen.</p>
+                <p>Check de <a href="resources.html">resources pagina</a> voor podcasts, boeken en cursussen.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">👥</span>
                 <h3>Join Community</h3>
                 <p>Zoek lokale Bitcoin meetups. Leer van anderen. Stel vragen.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">🔧</span>
                 <h3>Level Up</h3>
                 <p>Eigen node draaien, Lightning Network verkennen, multi-sig leren.</p>
@@ -373,7 +352,7 @@ window.addEventListener('scroll', () => {
     </p>
 </footer>
 
-<button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Terug naar boven">↑</button>
 
 </body>
 </html>

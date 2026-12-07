@@ -5,7 +5,11 @@ achtergrond. Geen investeringsadvies, geen hype.
 
 ## Structuur
 - `index.html` — homepage; `pages/*.html` — artikelpagina's
-- `assets/style.css` — gedeelde stylesheet (donker thema, Bitcoin-oranje `#f7931a`)
+- `assets/style.css` — gedeelde stylesheet (donker thema, Bitcoin-oranje `#f7931a`);
+  tokens bovenaan, daarna cascade layers: reset, basis, layout, onderdelen, hulp
+- `assets/site.js` — gedeeld gedrag (mobiel menu, terug-naar-boven); geen inline scripts
+- `assets/fonts/` — zelf gehoste lettertypen (Bricolage Grotesque voor koppen,
+  Atkinson Hyperlegible Next voor tekst, beide OFL)
 - `spaarpot/` — LNbits-spaarpot voor de kinderen (eigen stijl, Baloo 2)
 - `widgets/` — interactieve uitlegwidgets (losse HTML-bestanden, embed via iframe)
 
@@ -16,3 +20,7 @@ achtergrond. Geen investeringsadvies, geen hype.
 - Nieuwe widgets: gebruik de skill `.claude/skills/l3and3r-widget/` en draai
   `python .claude/skills/l3and3r-widget/scripts/check_widget.py <bestand>`.
 - Geen tracking of analytics, geen externe dependencies tenzij nodig.
+- Geen inline `style=""` in pagina's; gebruik de classes uit `assets/style.css`.
+- Elke genummerde sectie begint met
+  `<div class="section-number"><span class="block-no">01</span><span class="block-name">Naam</span></div>`;
+  dat vormt de blokketen links in beeld.

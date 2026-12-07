@@ -6,7 +6,11 @@
     <title>Bitcoin Uitgelegd - Een Simpele Uitleg Voor Iedereen</title>
     <meta name="description" content="Begrijp welk probleem Bitcoin probeert op te lossen, zonder technisch jargon. Een rustige, toegankelijke uitleg voor familie en vrienden.">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/site.js" type="module"></script>
+    <meta name="theme-color" content="#0a0a0a">
 
      <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R148X6WZC"></script>
@@ -22,8 +26,10 @@
     
 <body>
 
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
 <!-- Navigation -->
-<nav class="main-nav">
+<nav class="main-nav" aria-label="Hoofdnavigatie">
     <div class="nav-container">
         <a href="index.html" class="nav-logo">
             <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -32,9 +38,9 @@
             </svg>
             <span>Bitcoin Uitgelegd</span>
         </a>
-        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
         <ul class="nav-links" id="navLinks">
-            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="index.html" class="active" aria-current="page">Home</a></li>
             <li><a href="pages/wat-is-geld.html">Wat is Geld?</a></li>
             <li><a href="pages/bitcoin-vs-crypto.html">BTC vs Crypto</a></li>
             <li><a href="pages/hoe-werkt-bitcoin.html">Hoe Werkt Het?</a></li>
@@ -44,38 +50,7 @@
     </div>
 </nav>
 
-<!-- JavaScript voor animaties en navigatie -->
-<script>
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { 
-        if(entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold:0.1, rootMargin:'0px 0px -100px 0px' });
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.fade-in,.slide-in-left,.slide-in-right,.scale-in').forEach(el => observer.observe(el));
-});
-
-function toggleMobileMenu() {
-    document.getElementById('navLinks').classList.toggle('active');
-}
-
-// Back to top button
-window.addEventListener('scroll', () => {
-    const backToTop = document.getElementById('backToTop');
-    if (backToTop) {
-        if (window.pageYOffset > 300) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
-    }
-});
-</script>
-
-<section class="hero">
+<section class="hero" id="inhoud">
     <div class="container">
         <div class="bitcoin-symbol">
             <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -90,132 +65,132 @@ window.addEventListener('scroll', () => {
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">01 — De Basis</div>
-        <h2 class="fade-in">Wat is geld?</h2>
-        <p class="fade-in">Geld is iets wat we elke dag gebruiken, maar zelden definiëren.</p>
-        <p class="fade-in">In de basis heeft geld drie functies:</p>
+        <div class="section-number"><span class="block-no">01</span><span class="block-name">De Basis</span></div>
+        <h2>Wat is geld?</h2>
+        <p>Geld is iets wat we elke dag gebruiken, maar zelden definiëren.</p>
+        <p>In de basis heeft geld drie functies:</p>
         <div class="function-list">
-            <div class="function-item slide-in-left"><strong>Ruilmiddel</strong> — Je gebruikt het om dingen te kopen</div>
-            <div class="function-item slide-in-left"><strong>Rekeneenheid</strong> — Prijzen worden erin uitgedrukt</div>
-            <div class="function-item slide-in-left"><strong>Opslag van waarde</strong> — Je kunt het bewaren voor later</div>
+            <div class="function-item"><strong>Ruilmiddel</strong> — Je gebruikt het om dingen te kopen</div>
+            <div class="function-item"><strong>Rekeneenheid</strong> — Prijzen worden erin uitgedrukt</div>
+            <div class="function-item"><strong>Opslag van waarde</strong> — Je kunt het bewaren voor later</div>
         </div>
-        <p class="highlight scale-in">Vooral die laatste functie is belangrijk. Als geld zijn waarde niet behoudt, wordt sparen moeilijk en plannen onzeker.</p>
-        <p class="fade-in" style="margin-top:40px;"><a href="pages/wat-is-geld.html" style="color:#f7931a;text-decoration:none;font-weight:600;">→ Lees meer over hoe ons geldsysteem werkt</a></p>
+        <p class="highlight">Vooral die laatste functie is belangrijk. Als geld zijn waarde niet behoudt, wordt sparen moeilijk en plannen onzeker.</p>
+        <p><a href="pages/wat-is-geld.html" class="more-link">→ Lees meer over hoe ons geldsysteem werkt</a></p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">02 — Het Systeem</div>
-        <h2 class="fade-in">Waarom verliest geld zijn waarde?</h2>
-        <p class="fade-in">In ons huidige systeem kan geld onbeperkt worden bijgemaakt.</p>
-        <p class="fade-in">Dat gebeurt door centrale banken en commerciële banken, meestal met goede bedoelingen: economische groei stimuleren, crises opvangen, werkloosheid beperken.</p>
-        <div class="comparison scale-in">
+        <div class="section-number"><span class="block-no">02</span><span class="block-name">Het Systeem</span></div>
+        <h2>Waarom verliest geld zijn waarde?</h2>
+        <p>In ons huidige systeem kan geld onbeperkt worden bijgemaakt.</p>
+        <p>Dat gebeurt door centrale banken en commerciële banken, meestal met goede bedoelingen: economische groei stimuleren, crises opvangen, werkloosheid beperken.</p>
+        <div class="comparison">
             <p><strong>Maar er is een bijwerking.</strong></p>
             <p>Als er meer geld in omloop komt, wordt elk bestaand eurobiljet een klein beetje minder waard. Dat merk je niet per dag, maar wel over jaren.</p>
         </div>
-        <p class="fade-in">Daarom:</p>
+        <p>Daarom:</p>
         <ul>
-            <li class="slide-in-right">Wordt sparen ontmoedigd</li>
-            <li class="slide-in-right">Moet je "iets met je geld doen"</li>
-            <li class="slide-in-right">Voelt stilzitten als achteruitgaan</li>
+            <li>Wordt sparen ontmoedigd</li>
+            <li>Moet je "iets met je geld doen"</li>
+            <li>Voelt stilzitten als achteruitgaan</li>
         </ul>
-        <p class="fade-in" style="margin-top:40px;">Dit is geen complottheorie. Het is simpelweg hoe het systeem ontworpen is.</p>
+        <p>Dit is geen complottheorie. Het is simpelweg hoe het systeem ontworpen is.</p>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">03 — Eigendom</div>
-        <h2 class="fade-in">Is geld dat op de bank staat echt van jou?</h2>
-        <p class="fade-in">Het meeste geld is tegenwoordig digitaal. Dat is handig, maar het heeft een keerzijde.</p>
-        <p class="fade-in">Je geld:</p>
+        <div class="section-number"><span class="block-no">03</span><span class="block-name">Eigendom</span></div>
+        <h2>Is geld dat op de bank staat echt van jou?</h2>
+        <p>Het meeste geld is tegenwoordig digitaal. Dat is handig, maar het heeft een keerzijde.</p>
+        <p>Je geld:</p>
         <ul>
-            <li class="slide-in-left">💳 Staat bij een bank</li>
-            <li class="slide-in-left">📊 Bestaat als een tegoed, niet als iets dat je zelf bezit</li>
-            <li class="slide-in-left">📋 Valt onder regels die kunnen veranderen</li>
+            <li class="bare">💳 Staat bij een bank</li>
+            <li class="bare">📊 Bestaat als een tegoed, niet als iets dat je zelf bezit</li>
+            <li class="bare">📋 Valt onder regels die kunnen veranderen</li>
         </ul>
-        <p class="fade-in" style="margin-top:40px;">Meestal werkt dat prima. Maar het betekent wel dat je geld uiteindelijk afhankelijk is van derden: banken, toezichthouders, overheden.</p>
-        <p class="highlight scale-in">Je bezit geen geld. Je hebt een vordering.</p>
+        <p>Meestal werkt dat prima. Maar het betekent wel dat je geld uiteindelijk afhankelijk is van derden: banken, toezichthouders, overheden.</p>
+        <p class="highlight">Je bezit geen geld. Je hebt een vordering.</p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">04 — De Vraag</div>
-        <h1 class="fade-in" style="font-size:2.8rem;">Kan geld bestaan dat:</h1>
-        <ul style="max-width:600px; margin:50px auto;">
-            <li class="slide-in-left">niet onbeperkt kan worden bijgemaakt</li>
-            <li class="slide-in-left">digitaal is</li>
-            <li class="slide-in-left">en toch écht van jou is?</li>
+        <div class="section-number"><span class="block-no">04</span><span class="block-name">De Vraag</span></div>
+        <h2 class="question">Kan geld bestaan dat:</h2>
+        <ul>
+            <li>niet onbeperkt kan worden bijgemaakt</li>
+            <li>digitaal is</li>
+            <li>en toch écht van jou is?</li>
         </ul>
-        <div class="bitcoin-symbol scale-in">
+        <div class="bitcoin-symbol">
             <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="32" cy="32" r="32" fill="#f7931a"/>
                 <path d="M46.1 27.4c.6-4.2-2.5-6.4-6.8-7.9l1.4-5.6-3.4-.8-1.4 5.4c-.9-.2-1.8-.4-2.7-.6l1.4-5.5-3.4-.8-1.4 5.6c-.7-.2-1.5-.3-2.2-.5l-4.7-1.2-.9 3.6s2.5.6 2.5.6c1.4.3 1.6 1.2 1.6 1.9l-1.6 6.3c.1 0 .2.1.3.1-.1 0-.2 0-.3-.1l-2.2 8.9c-.2.4-.6 1.1-1.5.8 0 0-2.5-.6-2.5-.6l-1.7 3.9 4.4 1.1c.8.2 1.6.4 2.4.6l-1.4 5.7 3.4.8 1.4-5.6c.9.2 1.8.5 2.7.7l-1.4 5.5 3.4.8 1.4-5.7c5.9 1.1 10.3.7 12.2-4.7 1.5-4.4-.1-6.9-3.2-8.5 2.3-.6 4-2.1 4.5-5.4zm-8 11.3c-1.1 4.3-8.2 2-10.5 1.4l1.9-7.5c2.3.6 9.7 1.7 8.6 6.1zm1.1-11.4c-.9 3.9-6.7 1.9-8.6 1.4l1.7-6.8c1.9.5 8 1.4 6.9 5.4z" fill="#fff"/>
             </svg>
         </div>
-        <p class="cta-text fade-in">Bitcoin is een poging om die vraag te beantwoorden.</p>
+        <p class="cta-text">Bitcoin is een poging om die vraag te beantwoorden.</p>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">05 — De Eigenschappen</div>
-        <h2 class="fade-in">Wat is bitcoin in de kern?</h2>
-        <p class="fade-in">Bitcoin is digitaal geld met vaste spelregels.</p>
-        <p class="fade-in">Die spelregels zijn vanaf het begin vastgelegd en kunnen niet zomaar worden aangepast, door niemand.</p>
+        <div class="section-number"><span class="block-no">05</span><span class="block-name">De Eigenschappen</span></div>
+        <h2>Wat is bitcoin in de kern?</h2>
+        <p>Bitcoin is digitaal geld met vaste spelregels.</p>
+        <p>Die spelregels zijn vanaf het begin vastgelegd en kunnen niet zomaar worden aangepast, door niemand.</p>
         <div class="properties">
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">💎</span>
                 <h3>Schaarste</h3>
                 <p>Er zullen nooit meer dan een vaste hoeveelheid bitcoins bestaan. Niemand kan dat veranderen.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">🔑</span>
                 <h3>Eigendom</h3>
                 <p>Je kunt bitcoin zelf bezitten, zonder bank. Net zoals contant geld, maar dan digitaal.</p>
             </div>
-            <div class="property-card scale-in">
+            <div class="property-card">
                 <span class="icon">⚖️</span>
                 <h3>Neutraliteit</h3>
                 <p>Bitcoin is geen bedrijf, geen land en geen organisatie. Het draait op vaste regels die voor iedereen gelijk zijn.</p>
             </div>
         </div>
-        <p class="fade-in" style="margin-top:40px;"><a href="widgets/halving.html" style="color:#f7931a;text-decoration:none;font-weight:600;">→ Ontdek hoe de halving de schaarste van bitcoin afdwingt</a></p>
+        <p><a href="widgets/halving.html" class="more-link">→ Ontdek hoe de halving de schaarste van bitcoin afdwingt</a></p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">06 — Het Verschil</div>
-        <h2 class="fade-in">Is bitcoin niet gewoon "crypto"?</h2>
-        <p class="fade-in">Nee. Hoewel bitcoin vaak in één adem wordt genoemd met "crypto", zijn er fundamentele verschillen.</p>
-        <div class="comparison scale-in" style="text-align:left;">
+        <div class="section-number"><span class="block-no">06</span><span class="block-name">Het Verschil</span></div>
+        <h2>Is bitcoin niet gewoon "crypto"?</h2>
+        <p>Nee. Hoewel bitcoin vaak in één adem wordt genoemd met "crypto", zijn er fundamentele verschillen.</p>
+        <div class="comparison">
             <p><strong>Bitcoin is uniek omdat:</strong></p>
-            <p style="margin-top:15px;">
-                <strong style="color:#f7931a;">Geen eigenaar →</strong> Bitcoin heeft geen oprichter, geen CEO, geen bedrijf dat het controleert.<br><br>
-                <strong style="color:#f7931a;">Volledig gedecentraliseerd →</strong> Duizenden computers wereldwijd draaien het netwerk.<br><br>
-                <strong style="color:#f7931a;">Absolute digitale schaarsheid →</strong> Er zullen nooit meer dan 21 miljoen bitcoins bestaan.
+            <p>
+                <strong class="accent">Geen eigenaar →</strong> Bitcoin heeft geen oprichter, geen CEO, geen bedrijf dat het controleert.<br><br>
+                <strong class="accent">Volledig gedecentraliseerd →</strong> Duizenden computers wereldwijd draaien het netwerk.<br><br>
+                <strong class="accent">Absolute digitale schaarsheid →</strong> Er zullen nooit meer dan 21 miljoen bitcoins bestaan.
             </p>
         </div>
-        <p class="fade-in" style="margin-top:40px;">De meeste andere crypto's hebben een oprichter, een team, of een organisatie die beslissingen neemt. Bitcoin niet.</p>
-        <p class="fade-in" style="margin-top:30px;"><a href="pages/bitcoin-vs-crypto.html" style="color:#f7931a;text-decoration:none;font-weight:600;">→ Lees waarom dit onderscheid cruciaal is</a></p>
+        <p>De meeste andere crypto's hebben een oprichter, een team, of een organisatie die beslissingen neemt. Bitcoin niet.</p>
+        <p><a href="pages/bitcoin-vs-crypto.html" class="more-link">→ Lees waarom dit onderscheid cruciaal is</a></p>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">07 — Hard Geld</div>
-        <h2 class="fade-in">Waarom noemen mensen bitcoin beter geld?</h2>
-        <p class="fade-in">Door die eigenschappen zien sommige mensen bitcoin als een vorm van "hard geld".</p>
-        <p class="fade-in">Niet omdat het perfect is, maar omdat het:</p>
-        <ul style="max-width:600px; margin:40px auto;">
-            <li class="slide-in-left">Niet kan worden bijgemaakt</li>
-            <li class="slide-in-left">Niet afhankelijk is van vertrouwen in één partij</li>
-            <li class="slide-in-left">Over lange tijd hetzelfde blijft</li>
+        <div class="section-number"><span class="block-no">07</span><span class="block-name">Hard Geld</span></div>
+        <h2>Waarom noemen mensen bitcoin beter geld?</h2>
+        <p>Door die eigenschappen zien sommige mensen bitcoin als een vorm van "hard geld".</p>
+        <p>Niet omdat het perfect is, maar omdat het:</p>
+        <ul>
+            <li>Niet kan worden bijgemaakt</li>
+            <li>Niet afhankelijk is van vertrouwen in één partij</li>
+            <li>Over lange tijd hetzelfde blijft</li>
         </ul>
-        <div class="comparison scale-in">
+        <div class="comparison">
             <p><strong>Vergelijk het met digitaal goud, maar dan:</strong></p>
             <p>✓ Makkelijk te verplaatsen<br>✓ Makkelijk op te delen<br>✓ Makkelijk te bewaren</p>
         </div>
@@ -224,75 +199,75 @@ window.addEventListener('scroll', () => {
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">08 — Toegankelijkheid</div>
-        <h2 class="fade-in">Is bitcoin niet ingewikkeld of duur?</h2>
-        <p class="fade-in">Dat denken veel mensen, maar in de praktijk valt het mee.</p>
-        <p class="highlight scale-in">Je hoeft geen hele bitcoin te kopen. Bitcoin is op te delen in hele kleine stukjes. Net zoals je geen hele kilo goud hoeft te kopen.</p>
-        <p class="fade-in">Je kunt:</p>
-        <ul style="max-width:600px; margin:40px auto;">
-            <li class="slide-in-right">Met kleine bedragen beginnen</li>
-            <li class="slide-in-right">Het zelf bewaren op je telefoon of computer</li>
-            <li class="slide-in-right">Of het laten beheren, net zoals bij online bankieren</li>
+        <div class="section-number"><span class="block-no">08</span><span class="block-name">Toegankelijkheid</span></div>
+        <h2>Is bitcoin niet ingewikkeld of duur?</h2>
+        <p>Dat denken veel mensen, maar in de praktijk valt het mee.</p>
+        <p class="highlight">Je hoeft geen hele bitcoin te kopen. Bitcoin is op te delen in hele kleine stukjes. Net zoals je geen hele kilo goud hoeft te kopen.</p>
+        <p>Je kunt:</p>
+        <ul>
+            <li>Met kleine bedragen beginnen</li>
+            <li>Het zelf bewaren op je telefoon of computer</li>
+            <li>Of het laten beheren, net zoals bij online bankieren</li>
         </ul>
-        <p class="fade-in" style="margin-top:40px;">Je hoeft geen technische kennis te hebben om het te bezitten. Net zoals je niet hoeft te weten hoe het internet werkt om een e-mail te sturen.</p>
-        <p class="fade-in" style="margin-top:30px;"><a href="pages/zelf-beginnen.html" style="color:#f7931a;text-decoration:none;font-weight:600;">→ Bekijk de stap-voor-stap handleiding</a></p>
+        <p>Je hoeft geen technische kennis te hebben om het te bezitten. Net zoals je niet hoeft te weten hoe het internet werkt om een e-mail te sturen.</p>
+        <p><a href="pages/zelf-beginnen.html" class="more-link">→ Bekijk de stap-voor-stap handleiding</a></p>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">09 — Tot Slot</div>
-        <h2 class="fade-in">Wat je hier niet hoeft te doen</h2>
-        <p class="cta-text fade-in">Je hoeft bitcoin niet te kopen.<br>Je hoeft het er niet mee eens te zijn.<br>Je hoeft niet te geloven dat het de wereld verandert.</p>
-        <div class="bitcoin-symbol scale-in" style="margin:50px 0;">
+        <div class="section-number"><span class="block-no">09</span><span class="block-name">Tot Slot</span></div>
+        <h2>Wat je hier niet hoeft te doen</h2>
+        <p class="cta-text">Je hoeft bitcoin niet te kopen.<br>Je hoeft het er niet mee eens te zijn.<br>Je hoeft niet te geloven dat het de wereld verandert.</p>
+        <div class="bitcoin-symbol">
             <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="32" cy="32" r="32" fill="#f7931a"/>
                 <path d="M46.1 27.4c.6-4.2-2.5-6.4-6.8-7.9l1.4-5.6-3.4-.8-1.4 5.4c-.9-.2-1.8-.4-2.7-.6l1.4-5.5-3.4-.8-1.4 5.6c-.7-.2-1.5-.3-2.2-.5l-4.7-1.2-.9 3.6s2.5.6 2.5.6c1.4.3 1.6 1.2 1.6 1.9l-1.6 6.3c.1 0 .2.1.3.1-.1 0-.2 0-.3-.1l-2.2 8.9c-.2.4-.6 1.1-1.5.8 0 0-2.5-.6-2.5-.6l-1.7 3.9 4.4 1.1c.8.2 1.6.4 2.4.6l-1.4 5.7 3.4.8 1.4-5.6c.9.2 1.8.5 2.7.7l-1.4 5.5 3.4.8 1.4-5.7c5.9 1.1 10.3.7 12.2-4.7 1.5-4.4-.1-6.9-3.2-8.5 2.3-.6 4-2.1 4.5-5.4zm-8 11.3c-1.1 4.3-8.2 2-10.5 1.4l1.9-7.5c2.3.6 9.7 1.7 8.6 6.1zm1.1-11.4c-.9 3.9-6.7 1.9-8.6 1.4l1.7-6.8c1.9.5 8 1.4 6.9 5.4z" fill="#fff"/>
             </svg>
         </div>
-        <p class="final-message fade-in">Het enige doel van deze pagina is dit:<br><br>Dat je begrijpt welk probleem bitcoin probeert op te lossen<br>en waarom sommige mensen het serieus nemen als geld.</p>
+        <p class="final-message">Het enige doel van deze pagina is dit:<br><br>Dat je begrijpt welk probleem bitcoin probeert op te lossen<br>en waarom sommige mensen het serieus nemen als geld.</p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">10 — Video</div>
-        <h2 class="fade-in">What's the problem?</h2>
-        <p class="fade-in">Een korte video die het probleem dat Bitcoin probeert op te lossen visueel uitlegt.</p>
-        <div class="video-container scale-in">
-            <iframe src="https://www.youtube.com/embed/YtFOxNbmD38" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        <div class="section-number"><span class="block-no">10</span><span class="block-name">Video</span></div>
+        <h2>What's the problem?</h2>
+        <p>Een korte video die het probleem dat Bitcoin probeert op te lossen visueel uitlegt.</p>
+        <div class="video-container">
+            <iframe loading="lazy" title="YouTube-video" src="https://www.youtube-nocookie.com/embed/YtFOxNbmD38" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
         </div>
     </div>
 </section>
 
 <section class="alt-bg">
     <div class="container">
-        <div class="section-number fade-in">11 — Optioneel Verder</div>
-        <h2 class="fade-in">Verder leren over Bitcoin</h2>
-        <p class="fade-in">Wil je dieper duiken? We hebben podcasts, cursussen, boeken en meer verzameld.</p>
-        <p class="fade-in" style="margin-top:30px;"><a href="pages/resources.html" style="color:#f7931a;text-decoration:none;font-weight:600;font-size:1.2rem;">→ Bekijk alle leermateriaal en resources</a></p>
+        <div class="section-number"><span class="block-no">11</span><span class="block-name">Optioneel Verder</span></div>
+        <h2>Verder leren over Bitcoin</h2>
+        <p>Wil je dieper duiken? We hebben podcasts, cursussen, boeken en meer verzameld.</p>
+        <p><a href="pages/resources.html" class="more-link">→ Bekijk alle leermateriaal en resources</a></p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="section-number fade-in">12 — Support & Contact</div>
-        <h2 class="fade-in">Vond je dit nuttig?</h2>
-        <p class="fade-in">Als je deze uitleg waardevol vond, kun je een kleine donatie in bitcoin (sats) sturen.</p>
+        <div class="section-number"><span class="block-no">12</span><span class="block-name">Support & Contact</span></div>
+        <h2>Vond je dit nuttig?</h2>
+        <p>Als je deze uitleg waardevol vond, kun je een kleine donatie in bitcoin (sats) sturen.</p>
         
-        <div class="donation-box scale-in">
+        <div class="donation-box">
             <div class="qr-container">
                 <img src="assets/LNURL.png" alt="Bitcoin Lightning QR-code">
-                <p style="margin-top:10px;color:#666;font-size:0.9rem;">Scan de QR-code om te doneren</p>
+                <p class="qr-caption">Scan de QR-code om te doneren</p>
             </div>
         </div>
-        <p class="fade-in" style="margin-top:40px;font-size:1rem;color:#999;">Alle donaties zijn vrijwillig en helpen om content zoals deze te maken.</p>
+        <p class="note">Alle donaties zijn vrijwillig en helpen om content zoals deze te maken.</p>
         
-        <div class="fade-in" style="margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.1);">
-    <h3 style="color:#fff;margin-bottom:20px;">Contact</h3>
-    <p style="font-size:1rem;color:#ccc;margin-bottom:15px;">Vragen of feedback? Bereik me op Nostr:</p>
-    <a href="https://njump.me/npub152rm3l97pzc3pjmg8l33v6vcuf027s540tprzymtcv4rnxlqrecqkn6k8c" target="_blank" style="text-decoration:none;">
-        <div style="display:inline-flex;align-items:center;gap:10px;padding:15px 25px;background:rgba(255,255,255,0.03);border-radius:12px;border:1px solid rgba(139,92,246,0.3);transition:all 0.3s ease;cursor:pointer;">
+        <div class="contact">
+    <h3>Contact</h3>
+    <p>Vragen of feedback? Bereik me op Nostr:</p>
+    <a href="https://njump.me/npub152rm3l97pzc3pjmg8l33v6vcuf027s540tprzymtcv4rnxlqrecqkn6k8c" target="_blank" rel="noopener" class="nostr-link">
+        <div class="nostr-chip">
             <svg width="24" height="24" viewBox="0 0 875 875" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0 0H875V875H0V0Z" fill="url(#paint0_linear)"/>
                 <path d="M228.8 548.5L308.3 469C327.9 449.4 359.4 449.4 379 469L458.5 548.5M228.8 548.5L149.3 469C129.7 449.4 129.7 417.9 149.3 398.3L228.8 318.8M228.8 548.5L308.3 628C327.9 647.6 359.4 647.6 379 628L458.5 548.5M458.5 548.5L538 469C557.6 449.4 589.1 449.4 608.7 469L688.2 548.5M458.5 548.5L379 628C359.4 647.6 327.9 647.6 308.3 628L228.8 548.5M688.2 548.5L767.7 469C787.3 449.4 787.3 417.9 767.7 398.3L688.2 318.8M688.2 548.5L608.7 628C589.1 647.6 557.6 647.6 538 628L458.5 548.5M228.8 318.8L149.3 239.3C129.7 219.7 129.7 188.2 149.3 168.6L228.8 89.1C248.4 69.5 279.9 69.5 299.5 89.1L379 168.6M228.8 318.8L308.3 239.3C327.9 219.7 359.4 219.7 379 239.3L458.5 318.8M379 168.6C359.4 188.2 327.9 188.2 308.3 168.6M379 168.6L458.5 89.1C478.1 69.5 509.6 69.5 529.2 89.1L608.7 168.6M308.3 168.6L228.8 89.1M458.5 318.8L538 239.3C557.6 219.7 589.1 219.7 608.7 239.3L688.2 318.8M458.5 318.8L379 239.3M608.7 168.6C589.1 188.2 557.6 188.2 538 168.6M608.7 168.6L688.2 89.1C707.8 69.5 739.3 69.5 758.9 89.1L838.4 168.6C858 188.2 858 219.7 838.4 239.3L758.9 318.8C739.3 338.4 707.8 338.4 688.2 318.8M538 168.6L458.5 89.1M688.2 318.8L608.7 239.3" stroke="white" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
@@ -303,7 +278,26 @@ window.addEventListener('scroll', () => {
                     </linearGradient>
                 </defs>
             </svg>
-            <code style="font-family:monospace;color:#8B5CF6;font-size:0.95rem;">npub152rm3l97pzc3pjmg8l33v6vcuf027s540tprzymtcv4rnxlqrecqkn6k8c</code>
+            <code>npub152rm3l97pzc3pjmg8l33v6vcuf027s540tprzymtcv4rnxlqrecqkn6k8c</code>
         </div>
     </a>
 </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pages/wat-is-geld.html">Wat is Geld?</a>
+        <a href="pages/bitcoin-vs-crypto.html">BTC vs Crypto</a>
+        <a href="pages/hoe-werkt-bitcoin.html">Hoe Werkt Het?</a>
+        <a href="pages/zelf-beginnen.html">Zelf Beginnen</a>
+        <a href="pages/resources.html">Resources</a>
+    </div>
+    <p class="footer-note">Gemaakt met ₿ en ☕</p>
+</footer>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Terug naar boven">↑</button>
+
+</body>
+</html>

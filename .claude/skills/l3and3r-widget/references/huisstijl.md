@@ -24,7 +24,9 @@ Fiat tegenover Bitcoin: fiat altijd `--accent-2`, Bitcoin altijd `--accent`.
 
 ## Typografie
 
-- Tekst: systeemfonts, net als de site:
+- De site zelf gebruikt sinds de herziening van december 2026 zelf gehoste
+  lettertypen (`assets/fonts/`). Widgets blijven losse bestanden en gebruiken
+  daarom systeemfonts:
   `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
   Geen webfonts laden.
 - Regelhoogte `1.6`.
