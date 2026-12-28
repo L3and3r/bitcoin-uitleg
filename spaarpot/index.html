@@ -144,7 +144,6 @@
   .tx-eur { font-size: 13px; color: var(--muted); white-space: nowrap; }
   .tx.in .tx-amt { color: var(--in); }
   .tx.out .tx-amt { color: var(--out); }
-  .tag { font-size: 11px; background: rgba(255,255,255,0.12); padding: 1px 7px; border-radius: 99px; margin-left: 4px; vertical-align: 2px; }
   .empty { text-align: center; color: var(--muted); padding: 18px; }
 
   .foot { text-align: center; font-size: 12px; color: var(--muted); }
@@ -229,17 +228,14 @@
 
 <script>
 /* ===== Instellingen =====
-   Twee manieren, ze werken allebei:
-   1. Centraal (aanrader): #kind=maan&key=INVOICE_KEY
-      Naam, emoji, kleur en spaardoel komen dan uit kinderen.json naast dit bestand.
-      Pas je dat bestand aan, dan verandert het op alle telefoons vanzelf.
-   2. Alles in de link (oude links blijven zo werken):
-      #url=...&key=INVOICE_KEY&name=Noor&emoji=🦊&color=%23a855f7&goaleur=40&goalname=Lego&eur=1
+   Link per kind: #kind=zeil&pot=ID.SLEUTEL
+   - kind: emoji, plaatje, kleur en spaardoel uit kinderen.json naast dit bestand.
+   - pot:  welke spaarpot in saldi.json, met de geheime sleutel om hem te lezen.
+   Het deel na # gaat nooit naar de server. saldi.json is versleuteld en wordt
+   gemaakt met bijwerken.mjs. Kleur, naam, doel enz. mogen ook in de link.
    Volgorde: standaard hieronder < kinderen.json "standaard" < kinderen.json per kind < link. */
 const DEFAULTS = {
-  url: '',          // LNbits basis-URL, bv. https://lnbits.jouwdomein.nl (leeg = zelfde server als deze pagina)
-  key: '',          // Invoice/read key van de wallet (NOOIT de admin key)
-  name: '',         // naam van het kind (leeg = walletnaam uit LNbits)
+  name: '',         // naam van het kind (leeg = naam uit de spaarpot)
   emoji: '⚡',
   bg: '',           // achtergrondafbeelding, bv. achtergronden/zeil.svg
   avatar: '',       // afbeelding, bv. avatars/zeil.png (naast dit bestand) of een https-adres; emoji is de reserve
@@ -250,13 +246,13 @@ const DEFAULTS = {
   goaledit: '1',    // 1 = kind mag zelf een spaardoel kiezen in de app, 0 = alleen jij bepaalt het
   eur: '0',         // 1 = toon euro-waarde
   count: 3,         // aantal transacties
-  refresh: 30       // seconden tussen verversen
+  refresh: 300      // seconden tussen verversen
 };
 
 const params = new URLSearchParams(location.hash.slice(1));
 const kind = (params.get('kind') || '').trim().toLowerCase();
 let cfg = { ...DEFAULTS };
-let base, goal, count, refreshMs, goalEur, showEur;
+let goal, count, refreshMs, goalEur, showEur;
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('nl-NL');
@@ -283,7 +279,15 @@ async function loadCentral() {
 }
 
 // Spaardoel dat het kind zelf in de app kiest (bewaard op de telefoon zelf)
-const ownGoalKey = 'satswallet:goal:' + (params.get('key') || '').slice(0, 8);
+const [potId, potKey] = (params.get('pot') || '').split('.');
+const ownGoalKey = 'satswallet:goal:' + (potId || '');
+// Eenmalig: neem het spaardoel over dat bij de oude LNbits-link op deze telefoon stond
+try {
+  if (potId && !localStorage.getItem(ownGoalKey) && !localStorage.getItem('satswallet:' + potId)) {
+    const oud = Object.keys(localStorage).filter(k => /^satswallet:goal:[0-9a-f]{8}$/.test(k));
+    if (oud.length === 1) localStorage.setItem(ownGoalKey, localStorage.getItem(oud[0]));
+  }
+} catch {}
 function loadOwnGoal() {
   try { const g = JSON.parse(localStorage.getItem(ownGoalKey)); return g && g.eur > 0 ? g : null; } catch { return null; }
 }
@@ -340,10 +344,9 @@ function applyConfig() {
   if (own) { next.goaleur = String(own.eur); next.goalname = own.name || ''; next.goal = '0'; }
   cfg = next;
 
-  base = (cfg.url || location.origin).replace(/\/+$/, '');
   goal = Math.max(0, parseInt(cfg.goal, 10) || 0);
   count = Math.min(10, Math.max(1, parseInt(cfg.count, 10) || 3));
-  refreshMs = Math.max(10, parseInt(cfg.refresh, 10) || 30) * 1000;
+  refreshMs = Math.max(10, parseInt(cfg.refresh, 10) || 300) * 1000;
   goalEur = Math.max(0, parseFloat(String(cfg.goaleur).replace(',', '.')) || 0);
   showEur = cfg.eur === '1' || cfg.eur === 'true';
 
@@ -361,7 +364,7 @@ function applyConfig() {
 applyConfig();
 
 // Opslag (alleen voor de "er kwam iets binnen"-animatie)
-const storeKey = 'satswallet:' + (params.get('key') || '').slice(0, 8);
+const storeKey = 'satswallet:' + (potId || '');
 function loadLast() { try { const v = localStorage.getItem(storeKey); return v === null ? null : Number(v); } catch { return null; } }
 function saveLast(v) { try { localStorage.setItem(storeKey, String(v)); } catch {} }
 
@@ -369,26 +372,31 @@ let shown = null;      // huidig getoonde saldo
 let lastKnown = loadLast();
 let eurRate = null, eurFetched = 0;
 
-async function api(path) {
-  const r = await fetch(base + path, { headers: { 'X-Api-Key': cfg.key }, cache: 'no-store' });
-  if (!r.ok) throw new Error('HTTP ' + r.status + ' op ' + path);
-  return r.json();
+// Haalt saldi.json op en opent alleen de spaarpot van deze link
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function loadPot() {
+  const r = await fetch('saldi.json', { cache: 'no-store' });
+  if (!r.ok) throw new Error('saldi.json: HTTP ' + r.status);
+  const p = (await r.json()).potten?.[potId];
+  if (!p) throw new Error('Deze spaarpot bestaat niet (meer). Vraag om een nieuwe link.');
+  try {
+    const ec = { name: 'ECDH', namedCurve: 'P-256' }, jwk = { kty: 'EC', crv: 'P-256' }, s = crypto.subtle;
+    const priv = await s.importKey('jwk', { ...jwk, ...p.pub, d: potKey }, ec, false, ['deriveBits']);
+    const epk = await s.importKey('jwk', { ...jwk, ...p.epk }, ec, false, []);
+    const hk = await s.importKey('raw', await s.deriveBits({ name: 'ECDH', public: epk }, priv, 256), 'HKDF', false, ['deriveKey']);
+    const aad = new TextEncoder().encode('spaarpot:' + potId);
+    const key = await s.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: aad },
+      hk, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await s.decrypt({ name: 'AES-GCM', iv: unb64(p.iv), additionalData: aad }, key, unb64(p.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch { throw new Error('De link klopt niet helemaal. Kopieer hem opnieuw, helemaal tot het eind.'); }
 }
 
-function normalize(p) {
-  const status = p.status || (p.pending ? 'pending' : 'success');
-  const t = p.time ?? p.created_at;
-  const date = typeof t === 'number' ? new Date(t * 1000) : new Date(t);
-  return { sats: Math.round((p.amount || 0) / 1000), memo: (p.memo || '').trim(), status, date };
-}
-
+const dag = d => new Date(d + 'T12:00:00');
 function timeAgo(d) {
   if (!(d instanceof Date) || isNaN(d)) return '';
-  const s = (Date.now() - d.getTime()) / 1000;
-  if (s < 60) return 'zojuist';
-  if (s < 3600) return Math.floor(s / 60) + ' min geleden';
-  if (s < 86400) return Math.floor(s / 3600) + ' uur geleden';
-  const days = Math.floor(s / 86400);
+  const days = Math.round((new Date().setHours(12, 0, 0, 0) - d.getTime()) / 864e5);
+  if (days <= 0) return 'vandaag';
   if (days === 1) return 'gisteren';
   if (days < 7) return days + ' dagen geleden';
   return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
@@ -430,9 +438,8 @@ function celebrate() {
   }
 }
 
-// Koersbronnen, in volgorde: eigen LNbits, mempool.space, Coinbase. Geeft EUR per BTC.
+// Koersbronnen, in volgorde: mempool.space, Coinbase. Geeft EUR per BTC.
 const RATE_SOURCES = [
-  async () => { const j = await api('/api/v1/rate/EUR'); return j.price || (j.rate ? 1e8 / j.rate : null); },
   async () => (await (await fetch('https://mempool.space/api/v1/prices', { cache: 'no-store' })).json()).EUR,
   async () => Number((await (await fetch('https://api.coinbase.com/v2/prices/BTC-EUR/spot', { cache: 'no-store' })).json()).data.amount)
 ];
@@ -533,10 +540,6 @@ function renderTx(list) {
     memo.textContent = t.memo || (incoming ? 'Ontvangen' : 'Betaald');
     const time = document.createElement('div'); time.className = 'tx-time';
     time.textContent = timeAgo(t.date);
-    if (t.status === 'pending') {
-      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'bezig';
-      time.appendChild(tag);
-    }
     main.append(memo, time);
 
     const amt = document.createElement('div'); amt.className = 'tx-amt';
@@ -559,7 +562,7 @@ function showError(msg) {
   const e = $('error');
   e.classList.remove('hidden');
   e.innerHTML = '';
-  const strong = document.createElement('strong'); strong.textContent = 'Kan de wallet niet laden. ';
+  const strong = document.createElement('strong'); strong.textContent = 'Je spaarpot laadt niet. ';
   const code = document.createElement('code'); code.textContent = msg;
   e.append(strong, document.createElement('br'), code);
 }
@@ -567,22 +570,20 @@ function showError(msg) {
 let loading = false;
 async function refresh() {
   if (loading) return;
-  if (!cfg.key) {
-    showError('Geen key ingesteld. Voeg #key=JOUW_INVOICE_KEY toe aan de URL (zie uitleg in het bestand).');
+  if (!potId || !potKey) {
+    showError(params.has('key') ? 'Je spaarpot is verhuisd. Je sats zijn er nog! Vraag om je nieuwe link.'
+      : 'Open je spaarpot met je eigen link.');
     $('txList').replaceChildren(); return;
   }
   loading = true;
   try {
     if (kind) { await loadCentral(); applyConfig(); }
-    const [wallet, rawPays] = await Promise.all([
-      api('/api/v1/wallet'),
-      api('/api/v1/payments?limit=' + (count + 15))
-    ]);
+    const pot = await loadPot();
     $('error').classList.add('hidden');
 
-    if (!cfg.name && wallet.name) { $('name').textContent = wallet.name; document.title = wallet.name + ' – sats'; }
+    if (!cfg.name && pot.naam) { $('name').textContent = pot.naam; document.title = pot.naam + ' – sats'; }
 
-    const sats = Math.floor((wallet.balance || 0) / 1000);
+    const sats = pot.saldo;
     animateNumber(shown, sats);
     if (lastKnown !== null && sats > lastKnown) celebrate();
     shown = sats; lastKnown = sats; saveLast(sats);
@@ -591,15 +592,9 @@ async function refresh() {
     renderGoal(sats);
     renderEur(sats);
 
-    const pays = (Array.isArray(rawPays) ? rawPays : (rawPays.data || []))
-      .map(normalize)
-      // geen mislukte betalingen en geen openstaande (nog niet betaalde) facturen
-      .filter(p => p.status !== 'failed' && !(p.status === 'pending' && p.sats > 0))
-      .sort((a, b) => b.date - a.date)
-      .slice(0, count);
-    renderTx(pays);
+    renderTx((pot.tx || []).map(t => ({ sats: t.s, memo: t.m || '', date: dag(t.d) })).slice(0, count));
 
-    $('foot').textContent = 'Bijgewerkt ' + new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }) + ' · tik op je saldo om te verversen'
+    $('foot').textContent = 'Stand van ' + dag(pot.stand).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }) + ' · tik op je saldo om te verversen'
       + (rateError && !eurRate ? ' · koersfout: ' + rateError : '')
       + (configError ? ' · ' + configError : '');
   } catch (err) {

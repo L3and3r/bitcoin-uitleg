@@ -10,7 +10,9 @@ achtergrond. Geen investeringsadvies, geen hype.
 - `assets/site.js` — gedeeld gedrag (mobiel menu, terug-naar-boven); geen inline scripts
 - `assets/fonts/` — zelf gehoste lettertypen (Bricolage Grotesque voor koppen,
   Atkinson Hyperlegible Next voor tekst, beide OFL)
-- `spaarpot/` — LNbits-spaarpot voor de kinderen (eigen stijl, Baloo 2)
+- `spaarpot/` — spaarpot-pagina voor de kinderen (eigen stijl, Baloo 2). Saldi staan
+  versleuteld in `saldi.json` en worden bijgewerkt met `bijwerken.mjs`. Namen, bedragen
+  en links van kinderen horen nooit leesbaar in deze openbare repo of in commitberichten
 - `widgets/` — interactieve uitlegwidgets (losse HTML-bestanden, embed via iframe)
 
 ## Werkwijze
