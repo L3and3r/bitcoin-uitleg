@@ -2,6 +2,7 @@
    De code blijft alleen in het geheugen: na sluiten of een kwartier niets doen
    log je opnieuw in. Opslaan gaat rechtstreeks naar GitHub. */
 import { openKasboek, sluit, saldo, voegToe, vandaagNL, vorigeMaand, zakgeld, haalKoers, naarSats } from './kluis.mjs';
+import qrcode from './qrcode.mjs';
 
 const API = 'https://api.github.com/repos/L3and3r/bitcoin-uitleg/contents/spaarpot/saldi.json';
 const $ = id => document.getElementById(id);
@@ -73,6 +74,10 @@ function teken() {
     i.type = 'text'; i.inputMode = 'decimal'; i.id = l.htmlFor = 'zak-' + p.id; i.value = String(p.zakgeld || 0).replace('.', ',');
     const w = el('div', '€ '); w.append(i); li.append(l, w); return li;
   }));
+  const wie = $('deelWie').value;
+  $('deelWie').replaceChildren(...kas.potten.map(p => new Option(p.naam, p.id)));
+  if (wie) $('deelWie').value = wie;
+  tekenLink();
   const v = vorigeMaand(vandaagNL()), klaar = kas.gedaan.includes(v.sleutel);
   $('zakInfo').textContent = klaar ? 'Gaat automatisch op de 1e van de maand. Zakgeld ' + v.naam + ' is verwerkt.'
     : 'Zakgeld ' + v.naam + ' is nog niet bijgeschreven. Dat gaat vanzelf, of doe het nu.';
@@ -93,6 +98,34 @@ function teken() {
   $('meer').hidden = alles || lijst.length <= 10;
   vooraf();
 }
+
+// Links delen: de sleutel van elke spaarpot staat versleuteld in het kasboek
+const THEMAS = { '': 'Geen thema', zeil: '⛵ Zeilboot', kat: '🐱 Kat', wolf: '🐺 Wolf', piano: '🎹 Piano', rock: '🎧 Rock', turn: '🤸 Turnen' };
+$('deelThema').append(...Object.entries(THEMAS).map(([k, t]) => new Option(t, k)));
+const deelPot = () => kas.potten.find(p => p.id === $('deelWie').value);
+function deelLink() {
+  const p = deelPot();
+  return new URL('./', location.href).href + '#' + (p.thema ? 'kind=' + p.thema + '&' : '') + 'pot=' + p.id + '.' + p.sleutel;
+}
+function tekenLink() {
+  const p = deelPot();
+  $('deelThema').value = p.thema || '';
+  const q = qrcode(0, 'M'); q.addData(deelLink()); q.make();
+  $('deelQr').innerHTML = q.createSvgTag({ scalable: true, margin: 2 });
+  $('deelQr').setAttribute('aria-label', 'QR-code van ' + p.naam);
+}
+$('deelWie').addEventListener('change', () => { meld($('deelMeld'), ''); tekenLink(); });
+$('deelThema').addEventListener('change', async () => {
+  const id = $('deelWie').value, t = $('deelThema').value;
+  await doe($('deelMeld'), () => bewaar(k => { k.potten.find(p => p.id === id).thema = t; }), 'Thema bewaard. Scan of deel de nieuwe link.');
+  tekenLink();
+});
+$('deelKopie').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(deelLink()); meld($('deelMeld'), 'Link van ' + deelPot().naam + ' gekopieerd.', 'goed'); }
+  catch { meld($('deelMeld'), 'Kopiëren lukt niet in deze browser.', 'fout'); }
+});
+$('deelKnop').hidden = !navigator.share;
+$('deelKnop').addEventListener('click', () => navigator.share({ title: 'Spaarpot van ' + deelPot().naam, url: deelLink() }).catch(() => {}));
 
 function invoer() {
   const ids = [...document.querySelectorAll('#wie input:checked')].map(i => i.value);
