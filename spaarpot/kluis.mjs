@@ -6,7 +6,8 @@
                   (ECDH P-256 + HKDF + AES-GCM; schrijven kan met de openbare sleutel)
      kasboek    = de volledige administratie, te openen met de beheersleutel (AES-GCM)
    Kasboek:
-     { potten: [{ id, naam, zakgeld }], mutaties: [{ nr, id, d, s, m }], gedaan: ['2026-12'] }
+     { potten: [{ id, naam, zakgeld, sleutel, thema }], mutaties: [{ nr, id, d, s, m }], gedaan: ['2026-12'] }
+     sleutel = geheime sleutel voor in de link, thema = kind uit kinderen.json,
      s = sats (+ bij, - af), zakgeld = euro per maand, gedaan = maanden waarvan
      het zakgeld al is bijgeschreven. */
 const S = globalThis.crypto.subtle;

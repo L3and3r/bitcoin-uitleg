@@ -21,7 +21,7 @@
   label, legend { display: block; font-weight: 600; padding: 0; margin-bottom: 6px; }
   fieldset { border: 0; padding: 0; min-width: 0; }
   form, .stapel { display: grid; gap: 18px; }
-  input[type=text], input[type=password], textarea { width: 100%; min-height: 48px; font: inherit; color: var(--tekst); background: var(--kaart); border: 1px solid var(--lijn); border-radius: 10px; padding: 10px 12px; }
+  input[type=text], input[type=password], select { width: 100%; min-height: 48px; font: inherit; color: var(--tekst); background: var(--kaart); border: 1px solid var(--lijn); border-radius: 10px; padding: 10px 12px; }
   button { font: inherit; font-weight: 600; min-height: 48px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--kaart); color: var(--tekst); padding: 8px 16px; cursor: pointer; }
   button.hoofd { background: var(--accent); border-color: var(--accent); color: #16112e; }
   button.klein { min-height: 44px; padding: 6px 10px; font-weight: 400; color: var(--zacht); background: none; border: 0; text-decoration: underline; }
@@ -42,6 +42,8 @@
   .fout { color: var(--fout); } .goed { color: var(--in); }
   .lijst input { width: 96px; text-align: right; }
   .kop { display: flex; justify-content: space-between; align-items: center; }
+  #deelQr { background: #fff; border-radius: 10px; padding: 10px; width: 260px; max-width: 100%; }
+  #deelQr svg { display: block; width: 100%; height: auto; }
   .overzicht { background: var(--kaart); border-radius: 10px; padding: 12px 14px; color: var(--tekst); }
 </style>
 </head>
@@ -96,6 +98,16 @@
     </form>
 
     <section><h2>Saldi</h2><ul class="lijst" id="saldi"></ul></section>
+
+    <section><h2>Links delen</h2>
+      <p>Wie de link heeft, kan dat saldo zien.</p>
+      <div class="stapel" id="delen">
+        <div><label for="deelWie">Van wie?</label><select id="deelWie"></select></div>
+        <div><label for="deelThema">Thema</label><select id="deelThema"></select></div>
+        <div id="deelQr" role="img"></div>
+        <div class="keuze"><button type="button" class="hoofd" id="deelKnop">Deel link</button><button type="button" id="deelKopie">Kopieer link</button></div>
+        <p id="deelMeld" role="status"></p>
+      </div></section>
 
     <section><h2>Zakgeld per maand</h2>
       <p id="zakInfo"></p>
