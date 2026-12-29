@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com https://mempool.space https://api.coinbase.com https://api.kraken.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16112e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Spaarpot beheer</title>
+<style>
+  @font-face { font-family: "Atkinson"; src: url("../assets/fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  :root { --bg: #16112e; --kaart: #231d40; --lijn: #453d68; --tekst: #fff8ee; --zacht: #bdb5cf; --accent: #f7931a; --in: #4ade80; --uit: #fdba74; --fout: #fca5a5; color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { font: 17px/1.45 Atkinson, system-ui, sans-serif; background: var(--bg); color: var(--tekst); padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: auto; display: grid; gap: 28px; }
+  h1 { font-size: 26px; } h2 { font-size: 19px; margin-bottom: 10px; }
+  p { color: var(--zacht); } p + p { margin-top: 8px; }
+  label, legend { display: block; font-weight: 600; padding: 0; margin-bottom: 6px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  form, .stapel { display: grid; gap: 18px; }
+  input[type=text], input[type=password], textarea { width: 100%; min-height: 48px; font: inherit; color: var(--tekst); background: var(--kaart); border: 1px solid var(--lijn); border-radius: 10px; padding: 10px 12px; }
+  button { font: inherit; font-weight: 600; min-height: 48px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--kaart); color: var(--tekst); padding: 8px 16px; cursor: pointer; }
+  button.hoofd { background: var(--accent); border-color: var(--accent); color: #16112e; }
+  button.klein { min-height: 44px; padding: 6px 10px; font-weight: 400; color: var(--zacht); background: none; border: 0; text-decoration: underline; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .keuze { display: flex; flex-wrap: wrap; gap: 8px; }
+  .keuze label { margin: 0; font-weight: 400; position: relative; }
+  .keuze input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .keuze span { display: flex; align-items: center; min-height: 46px; padding: 6px 15px; border: 1px solid var(--lijn); border-radius: 10px; background: var(--kaart); }
+  .keuze input:checked + span { background: var(--accent); border-color: var(--accent); color: #16112e; font-weight: 600; }
+  .keuze input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .rij { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
+  .lijst { list-style: none; padding: 0; border-top: 1px solid var(--lijn); }
+  .lijst li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+  .lijst small { display: block; color: var(--zacht); font-size: 14px; overflow-wrap: anywhere; }
+  .bedrag { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .in { color: var(--in); } .uit { color: var(--uit); }
+  .fout { color: var(--fout); } .goed { color: var(--in); }
+  .lijst input { width: 96px; text-align: right; }
+  .kop { display: flex; justify-content: space-between; align-items: center; }
+  .overzicht { background: var(--kaart); border-radius: 10px; padding: 12px 14px; color: var(--tekst); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kop"><h1>Spaarpot beheer</h1><button class="klein" id="uit" type="button" hidden>Uitloggen</button></div>
+
+  <section id="instellen" hidden>
+    <h2>Eenmalig instellen</h2>
+    <div class="stapel">
+      <div>
+        <p>1. Zet deze beheersleutel bij GitHub als geheim met de naam <strong>SPAARPOT_SLEUTEL</strong>.</p>
+        <p><button type="button" id="kopSleutel">Kopieer beheersleutel</button></p>
+      </div>
+      <div>
+        <label for="token">2. Plak hier je GitHub-token</label>
+        <input type="password" id="token" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <p>3. Bewaar je beheercode in Bitwarden als wachtwoord. Daarmee log je voortaan in.</p>
+        <p><button type="button" class="hoofd" id="kopCode">Kopieer beheercode</button></p>
+      </div>
+      <p id="instelMeld" role="status"></p>
+    </div>
+  </section>
+
+  <form id="login">
+    <input type="text" name="username" value="spaarpot-beheer" autocomplete="username" hidden>
+    <div><label for="code">Beheercode</label>
+      <input type="password" id="code" name="password" autocomplete="current-password" required></div>
+    <button class="hoofd">Openen</button>
+    <p id="loginMeld" role="status"></p>
+  </form>
+
+  <div id="app" class="stapel" hidden>
+    <form id="boek" autocomplete="off">
+      <h2>Bij- of afschrijven</h2>
+      <fieldset><legend>Voor wie?</legend><div class="keuze" id="wie"></div></fieldset>
+      <fieldset><legend>Wat?</legend><div class="keuze">
+        <label><input type="radio" name="soort" value="1" checked><span>Bijschrijven</span></label>
+        <label><input type="radio" name="soort" value="-1"><span>Afschrijven</span></label></div></fieldset>
+      <div><label for="bedrag">Bedrag per persoon</label>
+        <div class="rij"><input type="text" id="bedrag" inputmode="decimal" placeholder="10">
+          <div class="keuze" role="radiogroup" aria-label="Eenheid">
+            <label><input type="radio" name="een" value="eur" checked><span>€</span></label>
+            <label><input type="radio" name="een" value="sats"><span>sats</span></label></div></div></div>
+      <div><label for="memo">Omschrijving</label>
+        <input type="text" id="memo" maxlength="60" placeholder="Bijvoorbeeld: verjaardag oma"></div>
+      <p class="overzicht" id="vooraf" hidden></p>
+      <button class="hoofd" id="opslaan">Opslaan</button>
+      <p id="meld" role="status"></p>
+    </form>
+
+    <section><h2>Saldi</h2><ul class="lijst" id="saldi"></ul></section>
+
+    <section><h2>Zakgeld per maand</h2>
+      <p id="zakInfo"></p>
+      <button type="button" id="zakNu" hidden>Nu bijschrijven</button>
+      <form id="zakForm" autocomplete="off"><ul class="lijst" id="zak"></ul><button>Zakgeld bewaren</button></form>
+    </section>
+
+    <section><h2>Laatste mutaties</h2><ul class="lijst" id="mut"></ul>
+      <button type="button" class="klein" id="meer" hidden>Toon alles</button>
+      <button type="button" class="klein" id="csv">Download als CSV</button></section>
+  </div>
+</main>
+<script type="module" src="beheer.js"></script>
+</body>
+</html>
