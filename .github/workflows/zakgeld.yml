@@ -1,0 +1,38 @@
+name: Zakgeld
+# Op de 1e van de maand. De dagen erna zijn een vangnet: is er al geboekt, dan
+# gebeurt er niets. Handmatig starten doet alleen een test en boekt niets.
+on:
+  schedule:
+    - cron: '17 5 1-5 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: zakgeld
+jobs:
+  zakgeld:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SPAARPOT_SLEUTEL: ${{ secrets.SPAARPOT_SLEUTEL }}
+        run: node spaarpot/zakgeld.mjs --test
+      - name: Bijschrijven
+        if: github.event_name == 'schedule'
+        env:
+          SPAARPOT_SLEUTEL: ${{ secrets.SPAARPOT_SLEUTEL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node spaarpot/zakgeld.mjs
+          if git diff --quiet -- spaarpot/saldi.json; then exit 0; fi
+          git config user.name 'zakgeld'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Spaarpot bijgewerkt' -- spaarpot/saldi.json
+          git push -q
+          # Een push vanuit een workflow start de publicatie niet vanzelf
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -11,8 +11,10 @@ achtergrond. Geen investeringsadvies, geen hype.
 - `assets/fonts/` — zelf gehoste lettertypen (Bricolage Grotesque voor koppen,
   Atkinson Hyperlegible Next voor tekst, beide OFL)
 - `spaarpot/` — spaarpot-pagina voor de kinderen (eigen stijl, Baloo 2). Saldi staan
-  versleuteld in `saldi.json` en worden bijgewerkt met `bijwerken.mjs`. Namen, bedragen
-  en links van kinderen horen nooit leesbaar in deze openbare repo of in commitberichten
+  versleuteld in `saldi.json`. `beheer.html` is de beheerpagina, `zakgeld.mjs` boekt elke
+  1e van de maand het zakgeld via GitHub Actions, `kluis.mjs` is de gedeelde kern. Namen,
+  bedragen, links en sleutels horen nooit leesbaar in deze openbare repo, in commitberichten
+  of in het logboek van Actions
 - `widgets/` — interactieve uitlegwidgets (losse HTML-bestanden, embed via iframe)
 
 ## Werkwijze
